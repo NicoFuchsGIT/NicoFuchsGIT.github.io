@@ -138,6 +138,11 @@ thead th.cur{box-shadow:inset 0 -4px 0 var(--held)}
 .modal .big{font-family:var(--display);font-size:44px;color:var(--accent);line-height:1}
 .modal .row{display:flex;gap:8px;flex-wrap:wrap}
 .modal .row .btn{flex:1 1 120px}
+.xvid{position:relative;width:min(100%,calc(56vh * 9 / 16));aspect-ratio:9/16;margin:0 auto;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#8b1e1e,#2f5d50)}
+.xvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xplay{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:600}
+.xplay i{width:68px;height:68px;border-radius:50%;background:rgb(255 255 255 / .92);display:grid;place-items:center}
+.xplay i::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #8b1e1e}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;z-index:30;max-width:calc(100% - 32px);text-align:center}
 .rank{display:flex;flex-direction:column;gap:6px}
 .rank div{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-variant-numeric:tabular-nums}
@@ -492,6 +497,20 @@ function toast(t){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 render();
 if(S.phase==='end')showEnd();
+else xmas();
+
+// Weihnachts-Popup: einmal pro Browser, nur bis einschließlich 31.12.2026.
+// YouTube wird erst nach Klick geladen (youtube-nocookie), vorher geht nichts an Google.
+function xmas(){
+  const KEYX='kniffel-xmas-2026';
+  if(new Date()>=new Date(2027,0,1))return;
+  try{if(localStorage.getItem(KEYX))return;localStorage.setItem(KEYX,'1')}catch(e){return}
+  modal(`<h2>Frohe Weihnachten! 🎄</h2>
+    <div class="xvid"><button class="xplay" id="xplay" aria-label="Video abspielen"><i></i><span>Video abspielen</span></button></div>
+    <div class="small">Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten wie deine IP-Adresse an Google übertragen.</div>
+    <button class="btn" data-x>Weiter zum Spiel</button>`,
+  m=>{m.querySelector('#xplay').onclick=e=>{e.currentTarget.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_Z-Nu351j58?autoplay=1&playsinline=1&rel=0" title="Merry Christmas Vine" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}});
+}
 window.__score=(id,d,m)=>score(id,d,RULES[m]);
 })();
 </script>
