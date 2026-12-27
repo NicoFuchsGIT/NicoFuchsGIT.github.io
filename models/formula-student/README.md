@@ -1,6 +1,6 @@
 # Formula Student car (Blender model)
 
-> Not used by the site right now: the studio shows the procedural edge17 (`car()` in `js/objects.js`,
+> Not used by the site right now: the studio shows the procedural edge17 (`js/edge17.js`,
 > black/orange/white livery). To switch back, set `"model": "models/formula-student/web/formula_student.glb"`
 > and `"rotation": -40.0` for `formula-student` in `content/objects.json`.
 
